@@ -90,13 +90,6 @@ Server listens on **http://localhost:3000** by default (per `index.js`).
 
 Base URL: `/api/v1`
 
-### Auth header
-Protected routes expect a header named `token` with a JWT:
-```
-token: <JWT_TOKEN>
-```
-> (You can later switch to the standard `Authorization: Bearer <token>` if you prefer.)
-
 ### Users
 
 #### POST `/api/v1/user/signup`
@@ -115,7 +108,7 @@ Response:
 ```
 
 #### POST `/api/v1/user/signin`
-Login and receive a JWT.
+Log in and receive a JWT.
 ```json
 { "email": "user@example.com", "password": "secret123" }
 ```
@@ -133,11 +126,10 @@ token: <JWT_FROM_SIGNIN>
 Response (current behavior in code):
 ```json
 {
-  "msg": "ur coruses",
+  "msg": "ur courses",
   "purchases": [ /* purchase docs */ ]
 }
 ```
-> **Note:** The code also queries course data but does not return it. See **Known Issues** below for a one-line fix to include `coursedata` in the response.
 
 ---
 
@@ -155,7 +147,7 @@ Create an admin.
 ```
 Response:
 ```json
-{ "msg": "signup succeded" }
+{ "msg": "signup succeeded" }
 ```
 
 #### POST `/api/v1/admin/signin`
